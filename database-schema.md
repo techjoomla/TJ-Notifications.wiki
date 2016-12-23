@@ -1,16 +1,23 @@
+**Table : tj_notification_providers**
+This table contains a list of all types of templates across all _clients_. 
 
-Table : tj_notification_templates
+| Column name | Type | Default | Comment |
+| ----------  | ---- | ------- | ------  |
+| provider_id | varchar (100) | | Primary Key |
+| state | INT (1) | | 1 = Enabled / 0 = Disabled |
+
+
+**Table : tj_notification_templates**
+This table contains a list of all types of templates across all _clients_. 
 
 | Column name | Type | Default | Comment |
 | ----------  | ---- | ------- | ------  |
 | id | int (11) | | Primary Key |
 | client | varchar  (100) | | The client (extension) that is defining the notifications |
 | key | varchar (100) | | The unique key for the notification. This is unique within a client, but multiple clients may have notifications with the same key  |
-| email_body | text | | |
-| sms_body | text | | |
-| push_body | text | | |
-| site_body | text | | |
-| state | text | | |
+| provider | varchar(100) | | FK to tj_notification_providers |
+| body | text | | |
+| state | int (11) | | |
 | created_on | datetime | | |
 | updated_on | datetime | | |
 
@@ -22,12 +29,10 @@ Table : tj_notification_preferences
 | user_id | int (11) | | |
 | client | varchar  (100) | | FK to tj_notification_templates.client |
 | key | varchar (100) | | FK to tj_notification_templates.key |
-| email | INT(1) | | |
-| sms | INT(1) | | |
-| push | INT(1) | | |
-| site | INT(1) | | |
+| provider | VARCHAR (100) | | FK to tj_notification_providers |
+| state | INT (1) | | 1 = Enabled / 0 = Disabled |
 
-Table : tj_notifications
+Table : tj_notification_queue
 
 | Column name | Type | Default | Comment |
 | ----------  | ---- | ------- | ------  |
@@ -35,7 +40,8 @@ Table : tj_notifications
 | user_id | int (11) | | |
 | client | varchar  (100) | | FK to tj_notification_templates.client |
 | key | varchar (100) | | FK to tj_notification_templates.key |
-| email_parsed | INT(1) | | |
+| provider | varchar (100) | | |
+| parsed_body | INT(1) | | |
 | email_read | INT(1) | | |
 | sms_parsed | INT(1) | | |
 | sms_read | INT(1) | | |
