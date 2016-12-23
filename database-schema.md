@@ -53,7 +53,7 @@ This table stories only rows for notifications that the user has chosen to disab
 | key | varchar (100) | | FK to tj_notification_templates.key |
 | provider | varchar (100) | | |
 | parsed_body | INT(1) | | |
-| expiry | DATETIME | |  |
+| expiry | DATETIME | 0000-00-00 00:00:00 | Only notifications having a future expiry date or a 0000-00-00 expiry date will be processed |
 | sent | INT(1) | 0 | Sent is marked when the adaptor returns true for the send() method |
 | read | INT(1) | 0 | |
 | sent_date | DATETIME | | |
