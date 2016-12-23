@@ -3,7 +3,7 @@ This table contains a list of all types of templates across all _clients_.
 
 | Column name | Type | Default | Comment |
 | ----------  | ---- | ------- | ------  |
-| provider_id | varchar (100) | | Primary Key |
+| provider | varchar (100) | | Primary Key |
 | state | INT (1) | | 1 = Enabled / 0 = Disabled |
 
 
