@@ -21,8 +21,12 @@ This table contains a list of all types of templates across all _clients_.
 | created_on | datetime | | |
 | updated_on | datetime | | |
 
+| Keys | Type |
+| client-key-provider | Composite, Unique |
 
-Table : tj_notification_preferences
+
+Table : tj_notification_user_exclusions
+This table stories only rows for notifications that the user has chosen to disable. Everything else is assumed to be enabled. 
 
 | Column name | Type | Default | Comment |
 | ----------  | ---- | ------- | ------  |
@@ -30,7 +34,10 @@ Table : tj_notification_preferences
 | client | varchar  (100) | | FK to tj_notification_templates.client |
 | key | varchar (100) | | FK to tj_notification_templates.key |
 | provider | VARCHAR (100) | | FK to tj_notification_providers |
-| state | INT (1) | | 1 = Enabled / 0 = Disabled |
+
+
+| Keys | Type |
+| client-key-provider | Composite only, not unique |
 
 Table : tj_notification_queue
 
@@ -42,10 +49,9 @@ Table : tj_notification_queue
 | key | varchar (100) | | FK to tj_notification_templates.key |
 | provider | varchar (100) | | |
 | parsed_body | INT(1) | | |
-| email_read | INT(1) | | |
-| sms_parsed | INT(1) | | |
-| sms_read | INT(1) | | |
-| push_parsed | INT(1) | | |
-| push_read | INT(1) | | |
-| site_parsed | INT(1) | | |
-| site_read | INT(1) | | |
+| expiry | DATETIME | |  |
+| sent | INT(1) | 0 | Sent is marked when the adaptor returns true for the send() method |
+| read | INT(1) | 0 | |
+
+| Keys | Type |
+| client-key-provider | Composite only, not unique |
