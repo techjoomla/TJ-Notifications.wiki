@@ -1,16 +1,16 @@
-**Table : tj_notification_providers**
-This table contains a list of all types of templates across all _clients_. 
+## Table : tj_notification_providers
+List of all providers. When a new provider is added a new row is inserted into this table
 
 | Column name | Type | Default | Comment |
 | ----------  | ---- | ------- | ------  |
 | provider | varchar (100) | | Eg : email / sms / push / local / easysocial / jomsocial |
 | state | INT (1) | | 1 = Enabled / 0 = Disabled |
 
-| Keys | Type |
-| provider | Primary |
+**Keys**
+- provider (Primary)
 
 
-**Table : tj_notification_templates**
+## Table : tj_notification_templates
 This table contains a list of all types of templates across all _clients_. 
 
 | Column name | Type | Default | Comment |
@@ -24,11 +24,11 @@ This table contains a list of all types of templates across all _clients_.
 | created_on | datetime | | |
 | updated_on | datetime | | |
 
-| Keys | Type |
-| client-key-provider | Composite, Unique |
+**Keys**
+- id (Primary)
+- client-key-provider (Composite, Unique)
 
-
-Table : tj_notification_user_exclusions
+## Table : tj_notification_user_exclusions
 This table stories only rows for notifications that the user has chosen to disable. Everything else is assumed to be enabled. 
 
 | Column name | Type | Default | Comment |
@@ -38,11 +38,12 @@ This table stories only rows for notifications that the user has chosen to disab
 | key | varchar (100) | | FK to tj_notification_templates.key |
 | provider | VARCHAR (100) | | FK to tj_notification_providers |
 
+**Keys**
+- Note that this table does not have any auto-increment primary key
+- user_id
+- client-key-provider (Composite only, not unique)
 
-| Keys | Type |
-| client-key-provider | Composite only, not unique |
-
-Table : tj_notification_queue
+## Table : tj_notification_queue
 
 | Column name | Type | Default | Comment |
 | ----------  | ---- | ------- | ------  |
@@ -55,6 +56,9 @@ Table : tj_notification_queue
 | expiry | DATETIME | |  |
 | sent | INT(1) | 0 | Sent is marked when the adaptor returns true for the send() method |
 | read | INT(1) | 0 | |
+| sent_date | DATETIME | | |
+| read_date | DATETIME | | |
 
-| Keys | Type |
-| client-key-provider | Composite only, not unique |
+**Keys**
+- client-key-provider (Composite only, not unique)
+- user_id
