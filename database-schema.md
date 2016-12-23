@@ -3,8 +3,11 @@ This table contains a list of all types of templates across all _clients_.
 
 | Column name | Type | Default | Comment |
 | ----------  | ---- | ------- | ------  |
-| provider | varchar (100) | | Primary Key |
+| provider | varchar (100) | | Eg : email / sms / push / local / easysocial / jomsocial |
 | state | INT (1) | | 1 = Enabled / 0 = Disabled |
+
+| Keys | Type |
+| provider | Primary |
 
 
 **Table : tj_notification_templates**
