@@ -18,12 +18,13 @@ eg: `$recipients = JAccess::getUsersByGroup(2);`
 
 `$replacements` is an object of objects, containing all replacements. The object and their properties are mapped against the values in the template body. `$replacements->order->id` maps to `{order.id}` for example.
 
-`$options` is an instance of JParameter. Contains additional options that may be used by the notification provider. In case of email options may include cc, bcc, attachments, reply to,from,guestEmails etc
+`$options` is an instance of JParameter. Contains additional options that may be used by the notification provider. In case of email options may include cc, bcc, attachments, reply to, from, guestEmails etc
 
 Finally, call  `Tjnotifications::send($client, $key, $recipients, $replacements, $options);` This will send the notifications based on user preferences. If the user has disabled any of the notifications or specific delivery preferences, those notifications will not be sent to the user. The 3rd party developer does not need to be aware of these settings.
 
 
 ## Example Usage
+This is the example of sending email from your extension. Every Extension has some methods to send an email in model file, Extension developer can refer following method to send an email from their extension. 
 
 ```php
 <?php
