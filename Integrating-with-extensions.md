@@ -12,12 +12,12 @@ JTable::addIncludePath(JPATH_ADMINISTRATOR . '/components/com_tjnotifications/ta
 $notification = JTable::getInstance('notification');
 $notification->id = null;
 $notification->client = 'COM_JGIVE';
-$notification->key = 'status';
+$notification->key = 'donation';
 $notification->email_status = 1;
 $notification->sms_status = 0;
 $notification->push_status = 0;
 $notification->web_status = 0;
-$notification->email_body = 'Hi {donation.first_name},\r\nThe status of donation id {donation.order_id}  has changed.\r\nThe new status is {donation.newStatus}.\r\n{donation.email}',';
+$notification->email_body = 'Hi {donation.first_name},\r\nThe status of donation id {donation.order_id}  has changed.\r\nThe new status is {donation.newStatus}.\r\n{donation.email}';
 $notification->email_subject = 'Donation payment status change: Your donation id {subject.order_id}';
 $notification->created_on = '2017-02-17';
 $notification->updated_on = '2017-02-17';
