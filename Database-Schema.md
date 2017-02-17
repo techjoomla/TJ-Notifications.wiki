@@ -1,4 +1,3 @@
-## Database Schema
 The notifications uses the following tables.
 
 **#__tj_notification_templates**
