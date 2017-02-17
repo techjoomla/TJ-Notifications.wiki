@@ -1,8 +1,12 @@
-To use TJ Notifications, you need to install the library along with your extension.
-
-Include the library file
+## Include the library in your code
+To use TJ Notifications, you need to install the library along with your extension.. Include the library file
 `jimport('techjoomla.tjnotifications.tjnotifications');`
 
+
+## Install your notification templates
+
+
+## The magic method Tjnotifications::send()
 Prepare the parameters for Tjnotifications::send()
 
 `$client` is the name of your extension, eg: com_jgive
