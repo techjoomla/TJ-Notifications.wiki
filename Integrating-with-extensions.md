@@ -4,7 +4,7 @@ To use TJ Notifications, you need to install the library along with your extensi
 
 
 ## Install your notification templates
-Each extension which has some default emails need to create default email templates. Extension developers can write on after install to script to save default emails. Extension developers can use the following code to save the email templates. 
+Each extension which has some default emails need to create default email templates. Extension developers can write on after install to script to save default emails. Extension developers can use the following code to save the email templates. All tjnotification email templates get stored in #__tj_notification_templates database table.
 
 ```php
 <?php
