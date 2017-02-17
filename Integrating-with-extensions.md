@@ -23,7 +23,7 @@ eg: `$recipients = JAccess::getUsersByGroup(2);`
 Finally, call  `Tjnotifications::send($client, $key, $recipients, $replacements, $options);` This will send the notifications based on user preferences. If the user has disabled any of the notifications or specific delivery preferences, those notifications will not be sent to the user. The 3rd party developer does not need to be aware of these settings.
 
 
-## Sample code for sending an email using Tjnotifications.
+## Sample code to send an email using Tjnotifications.
 This is the example of sending email from your extension. Every Extension has some methods to send an email in model file, Extension developer can refer following method to send an email from their extension. 
 
 ```php
