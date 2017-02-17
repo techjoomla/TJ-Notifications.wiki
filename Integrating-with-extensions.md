@@ -4,7 +4,7 @@ To use TJ Notifications, you need to install the library along with your extensi
 
 
 ## Install your notification templates
-Each extension which has some default emails need to create default email templates. Extension developers can write on after install to script to save default emails. Extension developers can use the following code to save the email templates. All tjnotification email templates gets stored in #__tj_notification_templates database table.
+Each extension which has some default emails need to create default email templates. Extension developers can write on after install to script to save default emails. Extension developers can use the following code to save the email templates. All tjnotification email templates get stored in #__tj_notification_templates database table.
 
 ```php
 <?php
@@ -46,7 +46,7 @@ Finally, call  `Tjnotifications::send($client, $key, $recipients, $replacements,
 
 
 ## Sample code to send an email using Tjnotifications.
-This is the example of sending email from your extension. Every Extension has some methods to send an email in model file, Extension developer can refer following method to send an email from their extension. 
+This is the sample code for sending email from your extension. Generally, extensions have some methods to send an email in the model file, Extension developer can refer the following method to send an email from their extension. 
 
 ```php
 <?php
