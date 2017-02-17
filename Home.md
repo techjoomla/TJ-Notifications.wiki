@@ -1,5 +1,5 @@
 # TJ Notifications
-TJ Notifications is a extremely powerful and flexible notifications system for Joomla. Currently supports sending notifications by email, sms, push notifications and in-site notifications.
+TJ Notifications is an extremely powerful and flexible notifications system for Joomla. Currently, supports sending notifications by email But we are planning to supports SMS, push notifications and in-site notifications.
 
 ## User Docs
 
