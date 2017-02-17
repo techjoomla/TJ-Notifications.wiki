@@ -2,6 +2,8 @@
 The notifications uses the following tables.
 
 **#__tj_notification_templates**
+This table contains 3 sets of columns per provider. When we add support for more providers, we will need to add 3 columns for each. the _status column indicates if that provider is enabled. The _body column stores the default body for the template. The _subject column is for providers that need a subject / title (eg: email, notifications).
+
 
 | Column Name | Data Type | Description |
 |:-----------------|:-------------|:---------------|
@@ -26,6 +28,7 @@ The notifications uses the following tables.
 | is_override | INT | NOT NULL |
 
 **#__tj_notification_providers**
+Master table for the providers
 
 | Column Name | Data Type | Description |
 |---------------|-------------|--------------|
@@ -33,6 +36,7 @@ The notifications uses the following tables.
 | state | INT | NOT NULL |
 
 **#__tj_notification_user_exclusions**
+This table stores the user level settings. If a user disables some emails for some providers, then that exclusion is added to this table.
 
 | Column Name | Data Type | Description |
 |---------------|-----------|---------------|
