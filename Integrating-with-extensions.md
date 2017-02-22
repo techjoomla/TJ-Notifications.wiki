@@ -4,27 +4,25 @@ To use TJ Notifications, you need to install the library along with your extensi
 
 
 ## Install your notification templates
-Each extension which has some default emails need to create default email templates. Extension developers can write on after install to script to save default emails. Extension developers can use the following code to save the email templates. All tjnotification email templates get stored in #__tj_notification_templates database table.
+Each extension which has some default emails need to create default email templates. Extension developers can write on after install to script to save default emails. Extension developers can use the following code to save the email templates and also want to create JSON file for templates. All tjnotification email templates get stored in #__tj_notification_templates database table.
 
 ```php
 <?php
-JTable::addIncludePath(JPATH_ADMINISTRATOR . '/components/com_tjnotifications/tables');
-$notification = JTable::getInstance('notification');
-$notification->id = null;
-$notification->client = 'COM_JGIVE';
-$notification->key = 'donation';
-$notification->email_status = 1;
-$notification->sms_status = 0;
-$notification->push_status = 0;
-$notification->web_status = 0;
-$notification->email_body = 'Hi {donation.first_name},\r\nThe status of donation id {donation.order_id}  has changed.\r\nThe new status is {donation.newStatus}.\r\n{donation.email}';
-$notification->email_subject = 'Donation payment status change: Your donation id {subject.order_id}';
-$notification->created_on = '2017-02-17';
-$notification->updated_on = '2017-02-17';
+jimport( 'joomla.application.component.model');
+JLoader::import( 'notification', JPATH_ADMINISTRATOR . DS . 'components' . DS . 'com_tjnotifications' . DS . 'models');
 
-if ($notification->check())
+$templates = file_get_contents('/your/file/path/Filename.json');
+$decodedFile = json_decode($templates, true);
+
+JTable::addIncludePath(JPATH_ADMINISTRATOR . '/components/com_tjnotifications/tables');
+$notifications_model = JModelAdmin::getInstance('Notification', 'TJNotificationsModel');
+
+if (count($templates) != 0)
 {
-    $notification->store()
+   foreach ($templates as $template => $array)
+   {
+      $notifications_model->createTemplates($array);
+   }
 }
 ```
 
