@@ -5,7 +5,37 @@ To use TJ Notifications, you need to install the library along with your extensi
 
 ## Install your notification templates
 Each extension which has some default emails need to create default email templates. Extension developers can write on after install to script to save default emails. Extension developers can use the following code to save the email templates and also want to create JSON file for templates. All tjnotification email templates get stored in #__tj_notification_templates database table.
-
+## Sample format of JSON file
+```json
+{
+  "template1": {
+   "id" : "",
+   "client": "COM_JGIVE",
+   "key": "status",
+   "email_body": "<p>Hi {donation.first_name},</p>\r\n<p>The status of donation id {donation.order_id} has changed.</p>\r\n<p>The new status is <b>{donation.newStatus}.</b></p>\r\n<p><b>{donation.email}</b></p>",
+   "sms_body" :"",
+   "push_status" :"",
+   "web_body" : "",
+   "email_subject" : "Donation payment status change: Your donation id {subject.order_id}",
+   "sms_subject" : "",
+   "push_subject" : "",
+   "web_subject" : ""
+  },
+  "template2": {
+   "id" : "",
+   "client": "COM_JGIVE",
+   "key": "statusToPromoter",
+   "email_body": "<p>Hi {promoter.username} ,</p>\r\n<p>The status of donation id {donation.order_id}  has changed.</p>\r\n<p>The new status is {donation.newStatus}<b>.</b></p>\r\n<p> </p>",
+   "sms_body" :"",
+   "push_status" :"",
+   "web_body" : "",
+   "email_subject" :"Donation payment status change: Your donation id {subject.order_id}",
+   "sms_subject" : "",
+   "push_subject" : "",
+   "web_subject" : ""
+  }
+```
+## Script code for Extension Developer
 ```php
 <?php
 jimport( 'joomla.application.component.model');
