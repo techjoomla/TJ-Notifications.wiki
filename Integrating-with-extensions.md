@@ -36,7 +36,7 @@ Each extension which has some default emails need to create default email templa
   }
 ```
 ## Script to installed default templates
-This script should be used by extension developer to installed some default templates, while installation of their own extension. Developer can use this script as given below with correct file path of JSON file.
+This script should be used by extension developer to install some default templates, while installation of their own extension. Developer can use this script as given below with correct file path of JSON file.
 ```php
 <?php
 jimport( 'joomla.application.component.model');
