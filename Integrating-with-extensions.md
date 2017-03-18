@@ -102,7 +102,7 @@ public function save($data)
   $options->set('cc', 'demo@mailinator.com');
   $options->set('attachment', '/var/www/html/joomla/media/attach.pdf');
   $options->set('guestEmails', array("testuser@mailinator.com"));
-  $options->set('from', "pranoti_p@techjoomla.com");
+  $options->set('from', "user@techjoomla.com");
   $options->set('fromname', "pranoti");
 
   Tjnotifications::send($client, $key, $recipients, $replacements, $options);	 
