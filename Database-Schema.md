@@ -23,7 +23,7 @@ This table contains 3 sets of columns per provider. When we add support for more
 | push_subject | TEXT |
 | web_subject | TEXT |
 | state | INT |
-|created_on  | DATE |
+| created_on  | DATE |
 | updated_on | DATE |
 | is_override | INT |
 
@@ -46,3 +46,24 @@ This table stores the user level settings. If a user disables some emails for so
 | client | VARCHAR |
 | key | VARCHAR |
 | provider | VARCHAR |
+
+
+**#__tj_notification_queue**
+
+This table has a queue of outbound communications. TJNotifications adds its communication to this queue.
+
+| Column Name | Data Type | Index | Comments |
+|---------------|---------|-------|----------|
+| queue_id | INT | Primary | |
+| provider | VARCHAR | INDEX | Communication provider, eg: email, sms |
+| context | VARCHAR | INDEX | |
+| context_id | VARCHAR | INDEX | |
+| body | VARCHAR | | |
+| subject | VARCHAR | | | 
+| recipient | VARCHAR | | The recipient changes based on the provider. Eg: If provider is email, the recipient is an email. If the  provider is SMS, the recipient is phone number |
+| created | DATETIME | | |
+| expiry | DATETIME | | |
+| retries | INT | | How many times was sending tried | 
+| last_attempted | DATETIME | | For future use. Stores the last attempt date if it is being retried multiple times |
+| status | TINYINT | | Status of sending. 1=Sent, 0=Not sent |
+| options | TEXT | | |
