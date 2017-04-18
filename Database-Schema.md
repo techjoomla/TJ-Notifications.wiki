@@ -58,8 +58,8 @@ This table has a queue of outbound communications. TJNotifications adds its comm
 | provider | VARCHAR | INDEX | Communication provider, eg: email, sms |
 | context | VARCHAR | INDEX | |
 | context_id | VARCHAR | INDEX | |
-| body | VARCHAR | | |
-| subject | VARCHAR | | | 
+| body | TEXT | | |
+| subject | TEXT | | | 
 | recipient | VARCHAR | | The recipient changes based on the provider. Eg: If provider is email, the recipient is an email. If the  provider is SMS, the recipient is phone number |
 | created | DATETIME | | |
 | expiry | DATETIME | | |
