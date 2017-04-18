@@ -65,5 +65,5 @@ This table has a queue of outbound communications. TJNotifications adds its comm
 | expiry | DATETIME | | |
 | retries | INT | | How many times was sending tried | 
 | last_attempted | DATETIME | | For future use. Stores the last attempt date if it is being retried multiple times |
-| status | TINYINT | | Status of sending. 1=Sent, 0=Not sent |
+| status | TINYINT | INDEX | Status of sending. 1=Sent, 0=Not sent |
 | options | TEXT | | |
