@@ -9,51 +9,121 @@ Each extension which has some default emails need to create default email templa
 ```json
 {
   "template1": {
-   "id" : "",
-   "client": "COM_JGIVE",
-   "key": "status",
-   "email_body": "<p>Hi {donation.first_name},</p>\r\n<p>The status of donation id {donation.order_id} has changed.</p>\r\n<p>The new status is <b>{donation.newStatus}.</b></p>\r\n<p><b>{donation.email}</b></p>",
-   "sms_body" :"",
-   "push_status" :"",
-   "web_body" : "",
-   "email_subject" : "Donation payment status change: Your donation id {subject.order_id}",
-   "sms_subject" : "",
-   "push_subject" : "",
-   "web_subject" : ""
+    "id": "",
+    "client": "com_jgive",
+    "key": "createCampaignMailToAdmin",
+    "title": "Create Campaign email to admin (Approval Off)",
+    "email_body": "<p>Dear {info.adminname},<br /><br />Campaign with title <strong>{campaign.title}</strong> was created by {campaign.first_name}<br />Click <a href='{campaign.allcampaigns}'>here</a> to view all campaigns on the site.<br /><br />This is system generated email, please do not reply. Many thanks from <strong>{info.sitename}</strong></p>",
+    "sms_body": "",
+    "push_body": "",
+    "web_body": "",
+    "email_subject": "New Campaign \"{subject.title}\" has gone live on {subject.sitename}",
+    "sms_subject": "",
+    "push_subject": "",
+    "web_subject": "",
+    "email_status": 1,
+    "sms_status": 0,
+    "push_status": 0,
+    "web_status": 0,
+    "user_control": 1,
+    "core": 1,
+    "replacement_tags": [
+      {
+        "name": "campaign.first_name",
+        "description": "Name of Campaign Promoter"
+      },
+      {
+        "name": "campaign.title",
+        "description": "Name of Campaign"
+      },
+      {
+        "name": "campaign.allcampaigns",
+        "description": "All campaigns page link"
+      },
+      {
+        "name": "info.sitename",
+        "description": "Sitename"
+      },
+      {
+        "name": "info.adminname",
+        "description": "Siteadmin"
+      }
+    ]
   },
-  "template2": {
-   "id" : "",
-   "client": "COM_JGIVE",
-   "key": "statusToPromoter",
-   "email_body": "<p>Hi {promoter.username} ,</p>\r\n<p>The status of donation id {donation.order_id}  has changed.</p>\r\n<p>The new status is {donation.newStatus}<b>.</b></p>\r\n<p> </p>",
-   "sms_body" :"",
-   "push_status" :"",
-   "web_body" : "",
-   "email_subject" :"Donation payment status change: Your donation id {subject.order_id}",
-   "sms_subject" : "",
-   "push_subject" : "",
-   "web_subject" : ""
+ "template2": {
+    "id": "",
+    "client": "com_jgive",
+    "key": "createCampaignMailToPromoter",
+    "title": "Create Campaign email to Campaign Owner (Approval OFF)",
+    "email_body": "<p>Hello {campaign.first_name},<br /><br />Your Campaign - <strong>{campaign.title}</strong> has been created and published.<br />Please visit this <a href='{campaign.mycampaigns}'>link</a> to view all your campaigns.<br /><br />This is system generated email, please do not reply. Many thanks from {info.sitename}</p>",
+    "sms_body": "",
+    "push_body": "",
+    "web_body": "",
+    "email_subject": "Your Campaign \"{subject.title}\" is now live on {subject.sitename}",
+    "sms_subject": "",
+    "push_subject": "",
+    "web_subject": "",
+    "email_status": 1,
+    "sms_status": 0,
+    "push_status": 0,
+    "web_status": 0,
+    "user_control": 1,
+    "core": 1,
+    "replacement_tags": [
+      {
+        "name": "campaign.first_name",
+        "description": "Name of Campaign Promoter"
+      },
+      {
+        "name": "campaign.title",
+        "description": "Name of Campaign"
+      },
+      {
+        "name": "campaign.mycampaigns",
+        "description": "Link to my Campaigns"
+      },
+      {
+        "name": "info.sitename",
+        "description": "Sitename"
+      }
+    ]
   }
 ```
-## Script to installed default templates
+## Script to install default templates
 This script should be used by extension developer to install some default templates, while installation of their own extension. Developer can use this script as given below with correct file path of JSON file.
+
+This script also takes care while updating your extisting extension. So in case if you already have existing emails with a defined "key" this script won't update new email templates. We will need to create a task to forcefully update all conents. So it won't discard customised emails on various sites.
 ```php
 <?php
-jimport( 'joomla.application.component.model');
-JLoader::import( 'notification', JPATH_ADMINISTRATOR . DS . 'components' . DS . 'com_tjnotifications' . DS . 'models');
-
-$templates = file_get_contents('/your/file/path/Filename.json');
-$decodedFile = json_decode($templates, true);
-
+jimport('joomla.application.component.model');
 JTable::addIncludePath(JPATH_ADMINISTRATOR . '/components/com_tjnotifications/tables');
-$notifications_model = JModelAdmin::getInstance('Notification', 'TJNotificationsModel');
 
-if (count($templates) != 0)
+$db = JFactory::getDbo();
+$query = $db->getQuery(true);
+$query->select($db->quoteName('key'));
+$query->from($db->quoteName('#__tj_notification_templates'));
+$query->where($db->quoteName('client') . ' = ' . $db->quote("com_jgive"));
+$db->setQuery($query);
+$existingKeys = $db->loadColumn();
+
+JModelLegacy::addIncludePath(JPATH_ADMINISTRATOR . '/components/com_tjnotifications/models');
+$notificationsModel = JModelLegacy::getInstance('Notification', 'TJNotificationsModel');
+
+$filePath = file_get_contents('/your/file/path/Filename.json');
+$str = file_get_contents($filePath);
+$templateJson = json_decode($str, true);
+
+$app   = JFactory::getApplication();
+
+if (count($templateJson) != 0)
 {
-   foreach ($templates as $template => $array)
-   {
-      $notifications_model->createTemplates($array);
-   }
+	foreach ($templateJson as $template => $array)
+	{
+		if (!in_array($array['key'], $existingKeys))
+		{
+			$notificationsModel->createTemplates($array);
+		}
+	}
 }
 ```
 
@@ -75,15 +145,15 @@ Finally, call  `Tjnotifications::send($client, $key, $recipients, $replacements,
 
 
 ## Sample code to send an email using Tjnotifications.
-This is the sample code for sending email from your extension. Generally, extensions have some methods to send an email in the model file, Extension developer can refer the following method to send an email from their extension. 
+This is the sample code for sending email from your extension. Generally, extensions have some methods to send an email in the model file, Extension developer can refer the following method to send an email from their extension.
 
 ```php
 <?php
 public function save($data)
-{       
+{
   $client = "com_jcregister";
   $key = "order";
-	
+
   $recipients[] = JFactory::getUser(488);
   $recipients[] = JFactory::getUser(489);
 
@@ -96,7 +166,7 @@ public function save($data)
   $customer_info->address = "";
   $customer_info->zip = "411004";
   $replacements->customer = $customer_info;
-     	   	
+
   $options = new JRegistry();
   $options->set('subject', $order_info);
   $options->set('cc', 'demo@mailinator.com');
@@ -105,6 +175,6 @@ public function save($data)
   $options->set('from', "user@techjoomla.com");
   $options->set('fromname', "pranoti");
 
-  Tjnotifications::send($client, $key, $recipients, $replacements, $options);	 
+  Tjnotifications::send($client, $key, $recipients, $replacements, $options);
 }
 ```
